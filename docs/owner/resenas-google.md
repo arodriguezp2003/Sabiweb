@@ -18,7 +18,7 @@ Hola, [nombre]. Gracias por confiar en mí para tu sesión. Si tienes un minuto,
 
 ## Cuándo enviarlo
 
-Envíalo a todos tus pacientes, después de cada sesión.
+Envíalo una sola vez a cada paciente, después de su primera sesión.
 
 - Pide la reseña a todos, no solo a quienes quedaron contentos.
 - No ofrezcas descuentos, regalos, sorteos ni ningún otro premio a cambio de una reseña.
