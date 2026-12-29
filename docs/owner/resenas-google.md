@@ -6,7 +6,7 @@ Comparte siempre este enlace: https://sabinasalgado.cl/resena/
 
 Este enlace abre una página de agradecimiento en tu sitio web. Ahí hay un botón que lleva al formulario de reseñas de Google.
 
-El enlace de Google Maps (`maps.app.goo.gl/VTkPyoFcLfrFXraz5`) sirve para leer reseñas, no para escribirlas. No lo uses para pedirlas.
+El enlace de Google Maps (`maps.app.goo.gl/VTkPyoFcLfrFXraz5`) muestra tu perfil y tus reseñas. Para pedir reseñas, usa siempre el enlace de arriba.
 
 ## Mensaje para WhatsApp
 
@@ -19,11 +19,12 @@ Hola, [nombre]. Gracias por confiar en mí para tu sesión. Si tienes un minuto,
 ## Cuándo enviarlo
 
 Envíalo una sola vez a cada paciente, después de su primera sesión.
+A tus pacientes actuales, envíalo una vez después de su próxima sesión.
 
 - Pide la reseña a todos, no solo a quienes quedaron contentos.
 - No ofrezcas descuentos, regalos, sorteos ni ningún otro premio a cambio de una reseña.
 
-Google prohíbe las dos cosas.
+Google prohíbe pedir reseñas solo a quienes quedaron contentos y ofrecer premios a cambio.
 
 ### Guárdalo como respuesta rápida
 
@@ -50,7 +51,7 @@ Las respuestas son públicas. Por eso, nunca menciones datos de salud ni nada so
 
 - **Sí:** "Muchas gracias por tomarte el tiempo de escribir. Saludos, Sabina."
 - **Sí, ante una crítica:** "Gracias por tu comentario. Lo tomo en cuenta para mejorar. Saludos, Sabina."
-- **No:** "Qué bueno que tu rodilla está mejor después de las sesiones."
+- **No:** "Qué bueno que tu rodilla esté mejor después de las sesiones."
 
 ## Perfil de Google
 
