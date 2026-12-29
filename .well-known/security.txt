@@ -1,4 +1,5 @@
-# Security contact for sabinasalgado.cl
-Contact: https://wa.me/56912345678
+# Security contact for sabinasalgado.cl (RFC 9116)
+Contact: https://wa.me/56963518268
+Expires: 2027-12-28T00:00:00.000Z
 Preferred-Languages: es, en
 Canonical: https://sabinasalgado.cl/.well-known/security.txt

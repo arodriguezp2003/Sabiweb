@@ -1,4 +1,5 @@
 .claude/
+.atl/
 docs/
 .git/
 .gitignore
@@ -6,3 +7,9 @@ node_modules/
 og-generator.html
 .DS_Store
 .wrangler/
+*.md
+wrangler.jsonc
+.env*
+.dev.vars*
+package*.json
+*.log
