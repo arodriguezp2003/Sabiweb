@@ -75,6 +75,8 @@
     --mist: #eff3f9;         /* alternate section background */
     --apricot: #f6cfa7;      /* warm accent on dark and blue surfaces */
     --apricot-soft: #fcebdc; /* quiet warm tint */
+    --whatsapp: #25d366;     /* WhatsApp brand green: 7.7:1 with ink text, 4.2:1 on blue */
+    --whatsapp-hover: #4ade80;
     --line: #d5dbe8;         /* decorative hairlines */
     --line-strong: #6b7591;  /* form borders: 4.5:1 on paper */
     --on-ink-2: #c3cbe0;     /* secondary text on ink: 9.4:1 */
@@ -258,8 +260,8 @@
   .btn--secondary { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
   .btn--secondary:hover { border-color: var(--ink); color: var(--ink); }
 
-  .btn--apricot { background: var(--apricot); color: var(--ink); }
-  .btn--apricot:hover { background: var(--white); color: var(--ink); }
+  .btn--whatsapp { background: var(--whatsapp); color: var(--ink); }
+  .btn--whatsapp:hover { background: var(--whatsapp-hover); color: var(--ink); }
 
   .btn--on-dark { background: transparent; color: var(--white); border-color: var(--on-ink-2); }
   .btn--on-dark:hover { border-color: var(--white); color: var(--white); }
