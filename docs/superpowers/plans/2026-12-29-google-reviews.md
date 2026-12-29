@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship the zero-cost pieces that send patients to Google's review form: a `/resena/` thank-you page, a review card on the home page plus a footer link on every page, a QR code with a print card, and the WhatsApp message Sabina sends after each session.
+**Goal:** Ship the zero-cost pieces that send patients to Google's review form: a `/resena/` thank-you page, a review card on the home page plus a footer link on every page, a QR code with a print card, and the WhatsApp message Sabina sends once to each patient, after their first session.
 
 **Architecture:** Static assets only, served by the existing Cloudflare Workers static-assets deploy. `wrangler.jsonc`, `_headers` and `.assetsignore` stay unchanged: no Worker script, no `_redirects`. `/resena/` is a new folder page built from the site template; the default `html_handling` (`auto-trailing-slash`) answers `/resena` with a 307 to `/resena/`. The QR code and the print card are generated once with pinned one-off tools and committed. Owner-facing files live in `docs/`, which is not deployed.
 
@@ -20,8 +20,8 @@
 - The QR code, the print card, the WhatsApp message and every shared link point to `https://sabinasalgado.cl/resena/` with the trailing slash, never straight to Google. `/resena` without the slash still works through the assets 307.
 - Visible copy is Spanish (Chile, *tú*), used verbatim from this plan. Code, comments and identifiers are in English. No ALL-CAPS eyebrows, no one-word colour accents, no "→" on links, no numbering unless it is a real sequence.
 - Any change to `styles.css` or `app.js` bumps `?v=` on every page that loads them (7 pages after Task 1), with the same value on all of them. `_headers` caches both files as immutable for one year.
-- Merging to `main` makes the change live (Workers Builds). Open PRs with `--base main`, because the GitHub default branch is still `claude/sabina-salgado-landing-d42NI`. Keep the PR a **draft** until the placeholder check in Task 6 passes.
-- Nothing may affect other hostnames (`app.sabinasalgado.cl` is the owner's management system): no zone settings, no routes, no HSTS `includeSubDomains`.
+- Merging to `main` makes the change live (Workers Builds). Open PRs with `--base main`. Keep the PR a **draft** until the placeholder check in Task 6 passes.
+- Nothing may affect other hostnames on the zone (for example `app.`): no zone settings, no routes, no HSTS `includeSubDomains`.
 - Conventional Commits only. No `Co-Authored-By` and no AI attribution in commits or PR text.
 - Quality bar, unchanged from today: Lighthouse mobile 100/100/100/100 with CLS 0 on `/` and the service pages. `/resena/` scores the same, except the SEO audit `is-crawlable`, which fails because the page is `noindex` on purpose. axe reports 0 violations at 375×667 and 1280×800 on all 7 pages. WCAG 2.2 AA.
 - Agents never read, write or print `.env*` or `.dev.vars*`. Nothing in this plan needs a secret.
@@ -29,7 +29,7 @@
 ## Review Focus
 
 - The link pasted into WhatsApp shows a preview. The preview must be the thank-you page's own title, description and image, not the home page's and not an empty card. Test in Task 1 Step 2; phone check in Owner action O3.
-- Most patients open the link inside the WhatsApp or Instagram in-app browser. The page must render there, and the button must open Google's form in the same tab, never a blank new tab. Test in Task 1 Step 2 (the button has no `target`), Task 6 Step 4 and O3.
+- Most patients open the link inside the WhatsApp or Instagram in-app browser. The page must render there, and the button must open Google's form in the same tab, never a blank new tab. Test in Task 1 Step 2 (the button has no `target`), Task 6 Step 5 and O3.
 - A URL typed without the slash or with a tracking query (`/resena`, `/resena?utm_source=qr`) must reach the page: a 307 to `/resena/` that keeps the query, then 200. Test in Task 1 Step 2.
 - A QR code printed small (about 2–3 cm) or shown on a phone screen must still open `https://sabinasalgado.cl/resena/`. Test in Task 3 Step 6 (decode a downscaled copy).
 - On 320 px-wide phones (the WCAG reflow width), `/` and `/resena/` must not scroll horizontally, and the review button must stay reachable. Test in Task 5 Step 3.
@@ -55,8 +55,8 @@
 
 - **O1. Get the Google review link. This blocks Task 6.** In a desktop browser, sign in with the Google account that manages the profile "Sabina Salgado — Kinesiología a Domicilio". Search for that name on google.com; the profile management panel appears. Click **Pedir reseñas** ("Ask for reviews"). If it isn't there, use **Leer reseñas → Obtener más reseñas**. Copy the link it shows; it looks like `https://g.page/r/XXXXXXXX/review`. Open it in a private window: it must show the "write a review" form for Sabina's profile. Send that exact link to the builder. Do not send a Place ID or the Maps share link `maps.app.goo.gl/VTkPyoFcLfrFXraz5`: that one is for reading reviews, not writing them.
 - **O2. Any time, not blocking: tidy the Google profile** (spec §6). Add photos (consent from any patient who appears). Fix the hours mismatch (the profile opens at 9:00, the site says Mon–Sat 8:00–20:00). List the services and the service-area comunas to match the site. Write a description (home visits, boleta for Isapre reimbursement).
-- **O3. After merge: phone test.** Send yourself the WhatsApp message from `docs/owner/resenas-google.md`. In WhatsApp, the preview must read "Gracias por confiar en mí | Sabina Salgado". Tap it: the page opens inside WhatsApp, and the button opens Google's review form (it may ask you to sign in). Scan the QR code (printed or on another screen) with the phone camera: it must open `https://sabinasalgado.cl/resena/`.
-- **O4. Ongoing.** Save the message as a WhatsApp Business quick reply and send it once to every patient, after their first session. Reply to reviews.
+- **O3. After merge: phone test.** Send yourself the WhatsApp message from `docs/owner/resenas-google.md`. In WhatsApp, the preview must read "Gracias por confiar en mí | Sabina Salgado". Tap it: the page opens inside WhatsApp, and the button opens Google's review form (it may ask you to sign in). Scan the QR code (printed or on another screen) with the phone camera: it must open `https://sabinasalgado.cl/resena/`. Do the link test while signed out of Google, in both the WhatsApp and the Instagram in-app browsers. On Sabina's phone, also confirm the WhatsApp Business quick-reply menu path and whether the shortcut field adds the "/" itself; then fix the menu line in `docs/owner/resenas-google.md` once.
+- **O4. Ongoing, starting after O3 passes.** Sabina starts sending the message only after O3 passes: before that the button is not live, and since each patient is asked only once, an early ask is lost. Save the message as a WhatsApp Business quick reply and send it once to every patient, after their first session (current patients: once, after their next session). Reply to reviews.
 - **O5. Optional.** Print `docs/print/tarjeta-resena.pdf` at 100% scale (A6). Ask the builder for the file, because `docs/` is not on the website.
 - **O6. Later.** When the profile reaches about 10 reviews, tell the builder, to reopen the "Deferred" section.
 
@@ -258,10 +258,12 @@ git commit -m "feat(site): add Google review card on home and footer link on eve
 command -v zbarimg || brew install zbar        # system tool, not a repo dependency
 zbarimg --raw -q docs/print/tarjeta-resena.png                                   # expect exactly: https://sabinasalgado.cl/resena/
 sips -g pixelWidth -g pixelHeight -g dpiWidth docs/print/tarjeta-resena.png      # expect width >= 1240, height >= 1748, dpiWidth 300
-rg -a -o '/MediaBox \[[^\]]*\]' docs/print/tarjeta-resena.pdf                    # expect one A6 box: [0 0 297.6.. 419.5..]
+rg -a -o '/MediaBox \[[^\]]*\]' docs/print/tarjeta-resena.pdf                    # expect one A6 box: [0 0 298.07999 420]
 curl -sI http://localhost:8787/assets/qr-resena.svg | rg -i '^(HTTP|content-type)'   # expect 200 and image/svg+xml
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8787/docs/print/tarjeta-resena.pdf   # expect 404 (not deployed)
 ```
+
+The MediaBox is not exactly A6 (297.64 × 419.53 pt): Chrome rounds custom `@page` sizes up slightly when it prints to PDF, which leaves about 0.16 mm of white over A6. That is expected. Never hand-patch the PDF.
 
 - [ ] **Step 2: Run them to see them fail**
 
@@ -334,7 +336,7 @@ rg -n -i 'descuento|regalo|sorteo' docs/owner/resenas-google.md               # 
 
 Sections, in this order:
 1. **Mensaje para WhatsApp**: the exact message from the Step 1 check (spec §5.6, with the URL's trailing slash), in a code block so it copies cleanly.
-2. **Cuándo enviarlo**: to every patient after the session. Don't ask only the ones who were happy, and don't offer discounts or gifts in exchange (Google bans both). Use it as a WhatsApp Business quick reply: Configuración → Herramientas para la empresa → Respuestas rápidas, shortcut `/resena`.
+2. **Cuándo enviarlo**: once to every patient, after their first session; current patients once, after their next session. Don't ask only the ones who were happy, and don't offer discounts or gifts in exchange (Google bans both). Use it as a WhatsApp Business quick reply: Configuración → Herramientas para la empresa → Respuestas rápidas, shortcut `/resena`.
 3. **Código QR**: show `https://sabinasalgado.cl/assets/qr-resena.svg` on the phone, or print `docs/print/tarjeta-resena.pdf` (A6, 100% scale; ask whoever runs the site for the file).
 4. **Responder reseñas**: reply to all of them, critical ones included, kindly. Never mention health details or anything about the treatment, even if the patient wrote it.
 5. **Perfil de Google**: the O2 checklist.
@@ -406,7 +408,9 @@ The PR body covers what ships, the check results from Steps 1–3, and a checkli
 **Files:**
 - Modify: `resena/index.html` (button `href` only)
 
-- [ ] **Step 1: Validate the owner's link before using it**
+- [ ] **Step 1: Rebase on `main`.** If `main` changed `styles.css` or `app.js` or their `?v=` since this branch, set a `?v=` value that has never been deployed, identical on all 7 pages, and re-run the Task 2 `?v=` checks.
+
+- [ ] **Step 2: Validate the owner's link before using it**
 
 ```bash
 curl -sI "<owner link>" | rg -i '^(HTTP|location)'
@@ -414,13 +418,13 @@ curl -sI "<owner link>" | rg -i '^(HTTP|location)'
 
 Expected: a 30x with a `location` on a `google.com` host (for example `search.google.com/local/writereview?...`). Anything else: stop and ask the owner. Never guess or build the link yourself.
 
-- [ ] **Step 2: Replace the placeholder.** Use `sd -F 'PENDING_GOOGLE_REVIEW_LINK' '<owner link>' resena/index.html` (write any `&` in the link as `&amp;`).
+- [ ] **Step 3: Replace the placeholder.** Use `sd -F 'PENDING_GOOGLE_REVIEW_LINK' '<owner link>' resena/index.html` (write any `&` in the link as `&amp;`).
 
-- [ ] **Step 3: Run the placeholder gate from Task 5 Step 4.** Expected: `OK: no placeholder`.
+- [ ] **Step 4: Run the placeholder gate from Task 5 Step 4.** Expected: `OK: no placeholder`.
 
-- [ ] **Step 4: Click through locally.** Open `http://localhost:8787/resena/` and click the button. Expected: the same tab opens Google's "write a review" form for "Sabina Salgado — Kinesiología a Domicilio" (a sign-in prompt is fine).
+- [ ] **Step 5: Click through locally.** Open `http://localhost:8787/resena/` and click the button. Expected: the same tab opens Google's "write a review" form for "Sabina Salgado — Kinesiología a Domicilio" (a sign-in prompt is fine).
 
-- [ ] **Step 5: Commit, push, mark ready**
+- [ ] **Step 6: Commit, push, mark ready**
 
 ```bash
 git add resena/index.html
@@ -430,13 +434,13 @@ git push && gh pr ready
 
 A human merges, because merging puts the change live.
 
-- [ ] **Step 6: After the Workers Builds deploy, check production**
+- [ ] **Step 7: After the Workers Builds deploy, check production**
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' https://sabinasalgado.cl/resena/                                   # expect 200
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://sabinasalgado.cl/resena                    # expect 307 https://sabinasalgado.cl/resena/
 curl -sI https://sabinasalgado.cl/resena/ | rg -i -c '^(strict-transport-security|x-content-type-options|referrer-policy|x-frame-options|permissions-policy):'   # expect 5
-curl -s https://sabinasalgado.cl/ | rg -c 'v=20261229b'                                                     # expect 2
+curl -s https://sabinasalgado.cl/ | rg -c 'v=20261229b'                                                     # expect 2 (use the Step 1 value if it changed)
 curl -sI https://app.sabinasalgado.cl/ | rg -i '^(HTTP|location|strict-transport-security)' | diff - "$SCRATCH/app-host-before.txt"   # expect no output
 ```
 
