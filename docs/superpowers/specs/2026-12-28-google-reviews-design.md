@@ -1,3 +1,5 @@
+> **2026-12-29 decision:** ship the collection pieces (/resena, QR, CTA + "Lee mis reseñas en Google" link, WhatsApp template) now; displaying reviews on the site is deferred until ~10 reviews; then re-decide between the Worker (A2), a third-party widget, or Google's Places UI Kit. `/resena/` is a static thank-you page with one button to the Google review form (it replaces the `_redirects` 302 in §5.7), and all shared material uses `https://sabinasalgado.cl/resena/`. Plan: `docs/superpowers/plans/2026-12-29-google-reviews.md`.
+
 # Google reviews on sabinasalgado.cl — design
 
 Status: design, not built. Date: 2026-12-28. Excluded from deploy by `.assetsignore` (`docs/` and `*.md`, verified).
