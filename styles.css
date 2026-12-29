@@ -889,6 +889,12 @@
   .notfound__inner { display: grid; gap: 1.25rem; max-width: 44rem; }
   .notfound ul { display: grid; gap: 0.25rem; margin-top: 0.5rem; padding: 0; list-style: none; }
   .notfound li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+
+  /* Review thank-you page (/resena/) */
+  .thanks { padding-block: clamp(2rem, 1.5rem + 3vw, 4rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .thanks__inner { display: grid; gap: 1.25rem; max-width: 40rem; }
+  .thanks h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 4rem); max-width: 18ch; }
+  .thanks__lead { font-size: var(--step-1); line-height: 1.5; max-width: 32em; }
 }
 
 /* --- Utilities ----------------------------------------------------------- */
